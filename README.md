@@ -87,3 +87,18 @@ npm run dev
 ```
 
 Visit **[http://localhost:3000](http://localhost:3000)** in your browser to start learning!
+
+---
+
+## 🚀 Deployment
+
+### Frontend (Vercel)
+
+- Deploy the `frontend/` directory as the Vercel project root.
+- Set `NEXT_PUBLIC_API_BASE_URL` to your hosted FastAPI base URL if you want live API and playground calls.
+- If no backend URL is configured, the UI still loads with fallback content, but playground requests will fail.
+
+### Backend
+
+- The FastAPI backend is a separate service.
+- It must be deployed independently if you want the full interactive experience.

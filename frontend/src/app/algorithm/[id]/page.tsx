@@ -38,6 +38,9 @@ import {
 } from "recharts";
 import styles from "./page.module.css";
 
+const getApiBaseUrl = () =>
+  process.env.NEXT_PUBLIC_API_BASE_URL || window.location.origin;
+
 // Section Icon map
 const SECTION_ICONS: Record<string, React.ComponentType<any>> = {
   "introduction": BookOpen,
@@ -145,7 +148,7 @@ export default function AlgorithmDetailPage() {
 
   // Load content
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/api/algorithms/${id}`)
+    fetch(`${getApiBaseUrl()}/api/algorithms/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("API error");
         return res.json();
@@ -204,7 +207,7 @@ export default function AlgorithmDetailPage() {
       parsedParams.fit_intercept = parsedParams.fit_intercept === "true" || parsedParams.fit_intercept === true;
     }
 
-    fetch(`http://127.0.0.1:8000/api/playground/${id}/run`, {
+    fetch(`${getApiBaseUrl()}/api/playground/${id}/run`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

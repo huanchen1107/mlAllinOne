@@ -19,6 +19,9 @@ import {
 } from "lucide-react";
 import styles from "./page.module.css";
 
+const getApiBaseUrl = () =>
+  process.env.NEXT_PUBLIC_API_BASE_URL || window.location.origin;
+
 // Algorithm metadata for display
 const ALGO_METADATA: Record<string, {
   category: string;
@@ -113,10 +116,27 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
   const [loading, setLoading] = useState(true);
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsDarkTheme(document.documentElement.getAttribute("data-theme") !== "light");
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // Fetch algorithm summary list from FastAPI
-    fetch("http://127.0.0.1:8000/api/algorithms")
+    fetch(`${getApiBaseUrl()}/api/algorithms`)
       .then((res) => {
         if (!res.ok) throw new Error("API error");
         return res.json();
@@ -185,18 +205,25 @@ export default function HomePage() {
   return (
     <div className={styles.container}>
       {/* Hero Header */}
-      <section className={styles.hero}>
+      <section
+        className={styles.hero}
+        style={{ gridTemplateColumns: isDarkTheme ? "1fr" : undefined }}
+      >
         <div className={styles.heroText}>
           <h1 className={styles.title}>經典機器學習演算法<br />互動學習平台</h1>
           <p className={styles.desc}>
             本平台將《十大機器學習演算法研讀報告》轉化為可互動的學習環境。透過深度指引、Python程式碼對照與即時調整參數的 Playground，幫助您掌握機器學習核心原理。
           </p>
         </div>
-        <img 
-          src="/images/image_1.png" 
-          alt="ML Overview Hero" 
-          className={styles.heroImage} 
-        />
+        {!isDarkTheme ? (
+          <img 
+            src="/images/image_1.png" 
+            alt="ML Overview Hero" 
+            className={styles.heroImage} 
+            hidden={isDarkTheme}
+            style={{ display: isDarkTheme ? "none" : "block" }}
+          />
+        ) : null}
       </section>
 
       {/* Search and Filters */}

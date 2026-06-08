@@ -27,6 +27,7 @@
 
 :global([data-theme="dark"]) .hero {
   background: linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(99, 102, 241, 0.1) 100%);
+  grid-template-columns: 1fr;
 }
 
 .heroImage {
@@ -44,9 +45,7 @@
 }
 
 :global([data-theme="dark"]) .heroImage {
-  opacity: 0.9;
-  mix-blend-mode: normal;
-  filter: brightness(0.98) contrast(1.02);
+  display: none;
 }
 
 .title {
@@ -54,13 +53,11 @@
   font-weight: 800;
   line-height: 1.2;
   max-width: 100%;
-  background: linear-gradient(to right, var(--foreground), var(--primary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--foreground);
 }
 
 :global([data-theme="dark"]) .title {
-  background: linear-gradient(to right, #ffffff, #c7d2fe);
+  color: #f8fafc;
 }
 
 .desc {
