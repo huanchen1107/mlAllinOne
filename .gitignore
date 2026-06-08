@@ -35,4 +35,5 @@ Thumbs.db
 .agent/
 .agent_run/
 .gemini/
+.opencode/
 *.log
