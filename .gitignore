@@ -1,0 +1,38 @@
+# Build and Dependency Directories
+node_modules/
+.next/
+dist/
+build/
+out/
+.docusaurus/
+.cache/
+
+# Python caching & venvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.ipynb_checkpoints
+
+# IDE and system files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.DS_Store
+Thumbs.db
+
+# Platform/Agent generated folders
+.agent/
+.agent_run/
+.gemini/
+*.log
